@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-10 max-w-xl mx-auto">
+
+<h1 class="text-3xl font-bold mb-6">Add Note</h1>
+
+<form method="POST">
+    <textarea name="content" class="w-full p-2 border rounded mb-4" placeholder="Write a note..." rows="6"></textarea>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+</form>
+
+</div>
+{% endblock %}

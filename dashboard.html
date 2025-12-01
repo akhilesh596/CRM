@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto">
+
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold">Dashboard</h1>
+    <p class="text-gray-400 mt-2">Quick overview & recent activity</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+    <div class="glass-card p-6 rounded-lg">
+      <h3 class="text-sm text-gray-300">Total Clients</h3>
+      <p class="text-3xl font-bold mt-2">{{ stats.total_clients }}</p>
+    </div>
+
+    <div class="glass-card p-6 rounded-lg">
+      <h3 class="text-sm text-gray-300">Total Tasks</h3>
+      <p class="text-3xl font-bold mt-2">{{ stats.total_tasks }}</p>
+      <p class="text-sm text-yellow-300 mt-1">Pending: {{ stats.pending_tasks }}</p>
+    </div>
+
+    <div class="glass-card p-6 rounded-lg">
+      <h3 class="text-sm text-gray-300">Notes</h3>
+      <p class="text-3xl font-bold mt-2">{{ stats.total_notes }}</p>
+      <p class="text-sm text-green-300 mt-1">Completed tasks: {{ stats.completed_tasks }}</p>
+    </div>
+
+  </div>
+
+  <!-- Activity + Quick Actions -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- RECENT ACTIVITY -->
+    <div class="col-span-2">
+      <div class="glass-card p-6 rounded-lg mb-6">
+        <h2 class="text-xl font-semibold mb-4">Recent Activity</h2>
+
+        {% if activity|length == 0 %}
+          <p class="text-gray-400 text-sm">No recent activity yet.</p>
+        {% else %}
+          <ul class="space-y-3">
+            {% for a in activity %}
+            <li class="p-3 bg-white/5 rounded border border-white/10">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-sm text-gray-200">{{ a.text }}</p>
+                  <p class="text-xs text-gray-400 mt-1">{{ a.time }}</p>
+                </div>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="glass-card p-6 rounded-lg">
+        <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+
+        <div class="flex gap-4">
+          <a href="/clients/add" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-white">
+            Add Client
+          </a>
+
+          <a href="/clients" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-white">
+            View Clients
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div>
+      <div class="glass-card p-6 rounded-lg">
+        <h2 class="text-xl font-semibold mb-4">Overview</h2>
+        <p class="text-sm text-gray-400">Clients quick summary & recent notes.</p>
+
+        <div class="mt-4">
+          <a href="/clients" class="text-blue-400 underline">Manage Clients</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

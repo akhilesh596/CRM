@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto p-8">
+    <h1 class="text-3xl font-bold mb-6">Edit Task</h1>
+
+    <form method="POST">
+
+        <!-- Title -->
+        <input type="text"
+               name="title"
+               value="{{ task.title }}"
+               class="w-full p-3 mb-4 rounded text-black"
+               placeholder="Task Title">
+
+        <!-- Due Date -->
+<input type="date"
+       name="due_date"
+       value="{{ formatted_due }}"
+       class="w-full p-3 mb-4 rounded text-black">
+
+
+        <!-- Status -->
+        <select name="status" class="w-full p-3 mb-4 rounded text-black">
+            <option value="Pending" {% if task.status == "Pending" %}selected{% endif %}>Pending</option>
+            <option value="Completed" {% if task.status == "Completed" %}selected{% endif %}>Completed</option>
+        </select>
+
+        <!-- Submit -->
+        <button class="bg-blue-600 px-6 py-2 rounded text-white">
+            Update
+        </button>
+    </form>
+</div>
+
+{% endblock %}

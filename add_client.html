@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-10 max-w-lg mx-auto">
+
+    <h1 class="text-3xl font-bold mb-6">Add Client</h1>
+
+    <form method="POST">
+<input class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+       name="name" placeholder="Name">
+
+<input class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+       name="email" placeholder="Email">
+
+<input class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+       name="phone" placeholder="Phone">
+
+<input class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+       name="company" placeholder="Company">
+
+<textarea class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+          name="notes" placeholder="Notes"></textarea>
+
+
+        <button class="bg-green-600 text-white px-4 py-2 rounded">Save</button>
+    </form>
+
+</div>
+{% endblock %}

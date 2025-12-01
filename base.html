@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini CRM</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+</head>
+<body class="bg-gray-900 text-white">
+
+<div class="flex">
+
+    <!-- Glassmorphic Sidebar -->
+    <div class="glass-sidebar w-64 min-h-screen backdrop-blur-xl bg-white/10 border-r border-white/20 px-6 py-8">
+        <h2 class="text-3xl font-bold mb-10">CRM</h2>
+
+        <nav class="flex flex-col gap-6">
+            <a href="/dashboard" class="sidebar-link">
+                <i data-feather="home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/clients" class="sidebar-link">
+                <i data-feather="users"></i>
+                <span>Clients</span>
+            </a>
+
+            <a href="/logout" class="sidebar-link text-red-400">
+                <i data-feather="log-out"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 p-10">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+<!-- Activate Feather Icons -->
+<script>
+    feather.replace()
+</script>
+
+</body>
+</html>

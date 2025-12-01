@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-10 max-w-lg mx-auto">
+
+    <h1 class="text-3xl font-bold mb-6">Edit Client</h1>
+
+<form method="POST">
+
+    <input
+        class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+        name="name" value="{{ client.name }}" placeholder="Name">
+
+    <input
+        class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+        name="email" value="{{ client.email }}" placeholder="Email">
+
+    <input
+        class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+        name="phone" value="{{ client.phone }}" placeholder="Phone">
+
+    <input
+        class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+        name="company" value="{{ client.company }}" placeholder="Company">
+
+    <textarea
+        class="w-full mb-3 p-3 bg-white/10 text-white border border-white/20 rounded focus:outline-none"
+        name="notes" placeholder="Notes">{{ client.notes }}</textarea>
+
+    <button class="bg-blue-600 px-4 py-2 rounded text-white">Update</button>
+</form>
+
+
+</div>
+{% endblock %}

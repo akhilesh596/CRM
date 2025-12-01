@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+  <!-- Header -->
+  <div class="flex justify-between items-start mb-6">
+    <div>
+      <h1 class="text-4xl font-bold mb-2">{{ client.name }}</h1>
+      <p class="text-gray-300">Email: {{ client.email }}</p>
+      <p class="text-gray-300">Phone: {{ client.phone }}</p>
+      <p class="text-gray-300">Company: {{ client.company }}</p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <a href="/clients/edit/{{ client.id }}" class="bg-blue-600 px-4 py-2 rounded text-white">
+        Edit
+      </a>
+      <a href="/export/client/{{ client.id }}/pdf" class="bg-gray-700 px-4 py-2 rounded text-white">
+        Export PDF
+      </a>
+    </div>
+  </div>
+
+  <!-- TAB BUTTONS -->
+  <div class="mb-6">
+    <nav class="flex gap-6">
+      <button class="tab-btn text-blue-400" data-tab="notes">Notes</button>
+      <button class="tab-btn text-blue-400" data-tab="tasks">Tasks</button>
+    </nav>
+  </div>
+
+  <!-- NOTES SECTION -->
+  <div id="tab-notes" class="tab-section">
+    <h2 class="text-xl font-semibold mb-4">Notes</h2>
+
+    {% if notes %}
+      {% for n in notes %}
+      <div class="p-4 bg-white/10 rounded mb-3">
+        <p class="text-gray-200 mb-2">{{ n.content }}</p>
+        <p class="text-gray-400 text-sm">{{ n.date_created }}</p>
+
+        <a href="/clients/{{ client.id }}/notes/delete/{{ n.id }}" class="text-red-400 mt-2 inline-block">
+          Delete
+        </a>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-gray-400">No notes yet.</p>
+    {% endif %}
+
+    <a href="/clients/{{ client.id }}/notes/add" class="bg-blue-600 px-4 py-2 rounded text-white mt-4 inline-block">
+      Add Note
+    </a>
+  </div>
+
+  <!-- TASKS SECTION -->
+  <div id="tab-tasks" class="tab-section hidden">
+    <h2 class="text-xl font-semibold mb-4">Tasks</h2>
+
+    {% if tasks %}
+      {% for t in tasks %}
+      <div class="p-4 bg-white/10 rounded mb-3">
+        <p class="text-gray-200 font-medium">{{ t.title }}</p>
+
+        <p class="text-gray-400 text-sm">
+          Due: {{ t.due_date }} —
+          Status:
+          {% if t.status == "Pending" %}
+            <span class="text-yellow-300">Pending</span>
+          {% else %}
+            <span class="text-green-300">Completed</span>
+          {% endif %}
+        </p>
+
+        <div class="mt-2 flex gap-4">
+          <a href="/clients/{{ client.id }}/tasks/edit/{{ t.id }}" class="text-blue-400">Edit</a>
+          <a href="/clients/{{ client.id }}/tasks/delete/{{ t.id }}" class="text-red-400">Delete</a>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-gray-400">No tasks yet.</p>
+    {% endif %}
+
+    <a href="/clients/{{ client.id }}/tasks/add" class="bg-green-600 px-4 py-2 rounded text-white mt-4 inline-block">
+      Add Task
+    </a>
+  </div>
+
+</div>
+
+<!-- TAB SWITCH SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".tab-btn");
+  const sections = document.querySelectorAll(".tab-section");
+
+  function activate(tabName) {
+    sections.forEach(s => s.classList.add("hidden"));
+    document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+    buttons.forEach(b => b.classList.remove("bg-blue-600", "text-white"));
+    const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+    activeBtn.classList.add("bg-blue-600", "text-white");
+  }
+
+  // Default tab
+  activate("notes");
+
+  // Add click listeners
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activate(btn.dataset.tab);
+    });
+  });
+});
+</script>
+
+{% endblock %}

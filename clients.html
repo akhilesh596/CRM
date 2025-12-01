@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto p-6">
+
+  <!-- Header: title + search + add + export -->
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-3xl font-bold">Your Clients</h1>
+      <p class="text-gray-400">Search, filter and manage your clients</p>
+    </div>
+
+    <div class="flex gap-3 items-center">
+      <form method="GET" action="/clients" class="flex items-center gap-2">
+        <input name="q" value="{{ q }}" placeholder="Search name, email or company"
+               class="p-2 rounded bg-white/5 text-white" />
+        <button type="submit" class="bg-blue-600 px-3 py-2 rounded">Search</button>
+      </form>
+
+      <a href="/clients/add" class="bg-green-600 text-white px-4 py-2 rounded">Add Client</a>
+
+      <!-- Export dropdown -->
+<div class="relative group">
+    <button class="bg-white/10 px-4 py-2 rounded hover:bg-white/20">
+        Export ▼
+    </button>
+
+    <div class="absolute right-0 mt-2 w-44 bg-gray-900/95 border border-white/10 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20">
+
+        <a href="/export/clients/csv" class="block px-4 py-2 hover:bg-blue-600/40 transition">Clients CSV</a>
+        <a href="/export/clients/excel" class="block px-4 py-2 hover:bg-blue-600/40 transition">Clients Excel</a>
+        <a href="/export/tasks/csv" class="block px-4 py-2 hover:bg-blue-600/40 transition">Tasks CSV</a>
+
+
+    </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Filters -->
+<div class="flex gap-6 mb-6">
+    <a href="/clients" class="text-blue-400">All</a>
+    <a href="/clients?filter=recent" class="text-blue-400">Recently Added</a>
+    <a href="/clients?filter=week" class="text-blue-400">This Week</a>
+    <a href="/clients?filter=notes" class="text-blue-400">With Notes</a>
+    <a href="/clients?filter=pending" class="text-blue-400">Pending Tasks</a>
+</div>
+
+
+  <!-- Clients table -->
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse border border-gray-700">
+      <thead class="bg-gray-800">
+        <tr>
+          <th class="p-3 text-left">Name</th>
+          <th class="p-3 text-left">Email</th>
+          <th class="p-3 text-left">Phone</th>
+          <th class="p-3 text-left">Company</th>
+          <th class="p-3 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if clients %}
+          {% for c in clients %}
+          <tr class="border-t border-gray-700 hover:bg-white/2">
+            <td class="p-3">{{ c.name }}</td>
+            <td class="p-3">{{ c.email }}</td>
+            <td class="p-3">{{ c.phone }}</td>
+            <td class="p-3">{{ c.company }}</td>
+            <td class="p-3">
+              <a href="/clients/view/{{ c.id }}" class="text-green-500 mr-3">View</a>
+              <a href="/clients/edit/{{ c.id }}" class="text-blue-400 mr-3">Edit</a>
+              <a href="/clients/delete/{{ c.id }}" class="text-red-500" onclick="return confirm('Delete this client?')">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" class="p-6 text-center text-gray-400">No clients found.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}
